@@ -10,7 +10,7 @@ jobs:
     runs-on: macos-15-intel
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
       - name: Prepare universal runtime installer
@@ -24,3 +24,11 @@ jobs:
         run: |
           bash build/Shilu.app/Contents/Resources/runtime.sh
           "$HOME/Library/Application Support/Shilu/runtime/bin/python" -m unittest discover -s tests -v
+      - name: Compile and verify universal installer
+        run: bash macos/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shilu-mac
+          path: build/*.dmg*
+          compression-level: 0
+          if-no-files-found: error

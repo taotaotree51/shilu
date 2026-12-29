@@ -14,7 +14,7 @@ class EngineTest(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
-        self.vault = Path(folder.name)
+        self.vault = Path(folder.name).resolve()
         (self.vault / ".obsidian").mkdir()
         self.meta = dict(id="DY1234567890123456789", title="示例 / Demo",
                          author="Author", platform="抖音",
