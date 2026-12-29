@@ -2,9 +2,11 @@
 
 [简体中文](guide.zh-CN.md) · [Overview](../README.en.md)
 
+[Mac installation and usage](macos.en.md) · Windows instructions below.
+
 ## Installation
 
-Use a 64-bit x86 Windows 10 or 11 machine. Extract the entire [Windows release](https://github.com/taotaotree51/shilu/releases/latest) and keep the DLLs beside Shilu.exe. For source archives, follow the [build guide](development.en.md).
+Use a 64-bit x86 Windows 10 or 11 machine. Extract the entire [Windows release](https://github.com/taotaotree51/shilu/releases/tag/v1.0.0) and keep the DLLs beside Shilu.exe. For source archives, follow the [build guide](development.en.md).
 
 | Component | Purpose |
 | --- | --- |

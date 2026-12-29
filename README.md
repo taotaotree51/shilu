@@ -1,9 +1,11 @@
 <p align="center"><img src="src/Shilu.png" alt="拾录" width="88"></p>
 <h1 align="center">拾录 · Shilu</h1>
-<p align="center">把一条视频链接变成一篇带时间戳和原片截图的 Obsidian 笔记。</p>
-<p align="center"><b>简体中文</b> · <a href="README.en.md">English</a> · <a href="https://github.com/taotaotree51/shilu/releases/latest">下载 Windows 版</a> · <a href="docs/guide.zh-CN.md">使用指南</a></p>
+<p align="center"><b>单条下载视频，按作者批量保存，也能一键提取 Obsidian 图文笔记。</b></p>
+<p align="center"><b>简体中文</b> · <a href="README.en.md">English</a> · <a href="https://github.com/taotaotree51/shilu/releases/tag/v1.0.0">下载 Windows 版</a> · <a href="https://github.com/taotaotree51/shilu/releases/tag/v1.0.1-macos">下载 Mac 版</a> · <a href="docs/guide.zh-CN.md">使用指南</a></p>
 
-拾录是一款 Windows x64 桌面工具。粘贴抖音、哔哩哔哩或小红书的分享文案后，自己决定保存视频还是提取笔记。也可以选中一位作者的多条作品，按顺序处理。
+拾录是 Windows 和 macOS 上的视频下载工具。粘贴抖音、B 站或小红书链接，就能把视频保存为 MP4。想收藏一位作者的系列教程，可以打开作者主页，勾选多条作品批量下载。**只下载视频，无需 API Key，也不用安装 Obsidian。**
+
+想把视频整理成笔记，点「提取笔记」。拾录会在本机转写语音，用 DeepSeek 整理要点，再将时间戳和可用的原片截图一起写入 Obsidian。
 
 ![拾录的链接输入、下载和笔记提取界面](docs/desktop.png)
 
@@ -18,9 +20,13 @@
 
 支持本地音视频和小红书图文。默认按中文语音识别，界面为简体中文。平台可能限制作品列表、媒体清晰度或访问权限。请只处理你有权访问和保存的内容。
 
-## 开始使用
+## macOS 安装
 
-1. 从 [Releases](https://github.com/taotaotree51/shilu/releases/latest) 下载并解压 **Shilu-v1.0.0-win-x64.zip**，保留整个文件夹。
+[下载通用 DMG](https://github.com/taotaotree51/shilu/releases/tag/v1.0.1-macos)，适用于 macOS 14 及以上的 Apple 芯片和 Intel Mac。把 Shilu 拖入「应用程序」，在「设置」安装处理组件并选择下载目录。提取笔记时再选择库目录并将密钥存入钥匙串。此版本采用临时签名，未经 Apple 公证。详见 [Mac 安装与故障排查](docs/macos.zh-CN.md)。
+
+## Windows 安装
+
+1. 从 [Releases](https://github.com/taotaotree51/shilu/releases/tag/v1.0.0) 下载并解压 **Shilu-v1.0.0-win-x64.zip**，保留整个文件夹。
 2. 准备 Windows 10/11 x64、.NET Framework 4.8、WebView2 Runtime、Python 3.12 x64，并将 FFmpeg 和 FFprobe 加入 PATH。详见[安装步骤](docs/guide.zh-CN.md#安装)。
 3. 在解压目录打开 PowerShell，先检查脚本内容，再运行以下命令。脚本创建当前用户专用的 Python 环境，并下载 Whisper small 模型。
 
@@ -35,7 +41,7 @@
 
 - 单独下载不调用 DeepSeek。粘贴链接不会自动创建任务。
 - 提取时，标题、转写文字及可用的原帖正文会发送给 DeepSeek。重新整理时发送所选笔记的标题和正文。API 用量由你的账号承担。
-- 音视频处理与截图在本机完成。密钥通过 Windows 当前用户的 DPAPI 加密保存。请先阅读[隐私与安全说明](SECURITY.md)。
+- 音视频处理与截图在本机完成。密钥通过 macOS 钥匙串或 Windows 当前用户的 DPAPI 保存。请先阅读[隐私与安全说明](SECURITY.md)。
 
 ## 项目文档
 

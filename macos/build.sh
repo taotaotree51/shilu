@@ -11,7 +11,7 @@ done
 lipo -create build/Shilu-arm64 build/Shilu-x86_64 -output "$bin/Shilu"
 for file in "$bin/Shilu" "$bin/uv"; do
   lipo -info "$file"
-  lipo -verify_arch arm64 x86_64 "$file"
+  lipo "$file" -verify_arch arm64 x86_64
 done
 mkdir -p build/Shilu.iconset
 for size in 16 32 128 256 512; do
@@ -22,6 +22,9 @@ iconutil -c icns build/Shilu.iconset -o "$res/Shilu.icns"
 codesign --force --sign - "$app"
 codesign --verify --deep --strict --verbose=2 "$app"
 "$bin/Shilu" --self-test
+printf '%s\n' '{"mode":"profile","input":"https://space.bilibili.com/12345"}' | \
+  "$HOME/Library/Application Support/Shilu/runtime/bin/python" -I -u "$res/engine.py" | grep -F '12345'
+ls "$res"/uv-*
 mkdir -p build/volume
 ditto "$app" build/volume/Shilu.app
 ln -s /Applications build/volume/Applications

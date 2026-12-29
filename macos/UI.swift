@@ -97,8 +97,8 @@ struct StartView: View {
             Button("查看作者") { m.creatorInput = m.input; m.pane = .author; m.lookup() }
                 .disabled(m.busy)
             Spacer()
-            Button("下载视频") { m.enqueue(shareLinks(m.input),"download") }
-            Button("提取笔记") { m.enqueue(shareLinks(m.input),"video") }.buttonStyle(.borderedProminent)
+            Button("提取笔记") { m.enqueue(shareLinks(m.input),"video") }
+            Button("下载视频") { m.enqueue(shareLinks(m.input),"download") }.buttonStyle(.borderedProminent)
         }.controlSize(.large).disabled(m.configuring)
         Text("提取时，标题和转写文本或原帖正文将发送给 DeepSeek。仅下载视频不使用 API。")
             .font(.callout).foregroundStyle(.secondary)
@@ -233,8 +233,8 @@ struct AuthorView: View {
             FormatBar()
             HStack {
                 Spacer()
-                Button("下载所选视频") { m.enqueue(picked,"download") }
-                Button("提取所选笔记") { m.enqueue(picked,"video") }.buttonStyle(.borderedProminent)
+                Button("提取所选笔记") { m.enqueue(picked,"video") }
+                Button("下载所选视频") { m.enqueue(picked,"download") }.buttonStyle(.borderedProminent)
             }.disabled(m.selection.isEmpty || m.configuring)
         } else {
             ContentUnavailableView("选择一位作者",systemImage:"person.crop.square",description:Text("读取作者后，可从公开主页选择多条作品。"))

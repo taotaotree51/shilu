@@ -2,9 +2,11 @@
 
 [English](guide.en.md) · [返回首页](../README.md)
 
+[Mac 版安装与使用](macos.zh-CN.md) · 以下步骤适用于 Windows。
+
 ## 安装
 
-使用 Windows 10 或 11 的 x64 版本。解压 [Windows 发行包](https://github.com/taotaotree51/shilu/releases/latest)，将 Shilu.exe 和同目录的 DLL 放在一起。源代码压缩包需要[自行构建](development.zh-CN.md)。
+使用 Windows 10 或 11 的 x64 版本。解压 [Windows 发行包](https://github.com/taotaotree51/shilu/releases/tag/v1.0.0)，将 Shilu.exe 和同目录的 DLL 放在一起。源代码压缩包需要[自行构建](development.zh-CN.md)。
 
 | 组件 | 用途 |
 | --- | --- |

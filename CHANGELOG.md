@@ -1,5 +1,11 @@
 # 更新记录 · Changelog
 
+## v1.0.1-macos
+
+首个 macOS 版。提供 SwiftUI 原生界面、通用安装镜像、钥匙串保存、作者主页多选、本机转写及截图。最低系统为 macOS 14。Windows 仍使用 v1.0.0。
+
+First macOS build. Adds a native SwiftUI window, a universal DMG, Keychain storage, creator selections, local transcription and stills. Requires macOS 14 or later. Windows remains on v1.0.0.
+
 ## v1.0.0
 
 首个公开版本，面向 Windows x64。

@@ -6,6 +6,10 @@ This repository makes the project source and documentation publicly readable. No
 
 ## 发行包内组件 · Bundled components
 
+Mac 版内含 [uv 0.8.22](https://github.com/astral-sh/uv/tree/0.8.22) 的双架构可执行文件，用于在用户目录安装 Python 和依赖。原始许可文件位于 Shilu.app/Contents/Resources。音视频处理通过单独安装的 [PyAV](https://pyav.org/) 完成。
+
+The Mac app bundles a universal binary of uv 0.8.22 for per-user Python and dependency installation. Its license files are in Shilu.app/Contents/Resources. Media processing uses separately installed PyAV.
+
 Windows 发行包随附 Microsoft.Web.WebView2 1.0.3595.46 的托管程序集、x64 加载器及原始声明。详见压缩包中的 WebView2-LICENSE.txt 和 WebView2-NOTICE.txt。
 
 The Windows package ships the managed assemblies and x64 loader from Microsoft.Web.WebView2 1.0.3595.46. See WebView2-LICENSE.txt and WebView2-NOTICE.txt in that package for the original notices.
