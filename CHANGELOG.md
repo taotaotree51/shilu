@@ -1,0 +1,17 @@
+# 更新记录 · Changelog
+
+## v1.0.0
+
+首个公开版本，面向 Windows x64。
+
+- 粘贴后手动选择下载视频或提取 Obsidian 笔记。支持抖音、B 站、小红书和本地音视频。
+- 作者作品支持标题筛选、多选、批量处理。平台登录与可见性限制仍然适用。
+- 本机进行中文转写、合并音视频和截取关键画面。DeepSeek 整理文字。已有笔记可以重新整理并另存。
+- 公共构建移除个人库路径，增加独立 Python 环境安装脚本、构建脚本和中英文文档。
+
+First public release for Windows x64.
+
+- Choose download or Obsidian extraction after pasting. Supports Douyin, Bilibili, Xiaohongshu and local media.
+- Search creator posts, select multiple items and process a batch, subject to platform visibility and sign-in requirements.
+- Transcribe Chinese speech, combine streams and capture stills locally. DeepSeek summarizes text. Revisions save to new notes.
+- Removes the personal vault default and adds a Python environment installer, build tooling and bilingual documentation.

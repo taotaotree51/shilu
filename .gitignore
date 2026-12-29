@@ -1,0 +1,50 @@
+# Build products and machine-specific files
+/.build/
+/dist/
+/artifacts/
+/release/
+*.exe
+*.dll
+*.pdb
+*.zip
+*.log
+*.tmp
+*.part
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+*.user
+*.suo
+# Python and model caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.bin
+*.onnx
+*.safetensors
+# Credentials, local settings and browser state
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+secret.bin
+vault.txt
+downloads.txt
+Platforms/
+*.WebView2/
+.obsidian/
+# Local outputs
+*.mp4
+*.m4a
+*.mkv
+*.webm
+*.wav
+*.mp3
+attachments/
+实测/
