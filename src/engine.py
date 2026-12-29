@@ -17,7 +17,7 @@ def stamp(t):
  t=max(0,int(t))
  return ('%02d:'%(t//3600) if t>=3600 else '')+'%02d:%02d'%(t%3600//60,t%60)
 def run(args,timeout=80):
- return subprocess.run(args,capture_output=True,timeout=timeout,creationflags=0x08000000)
+ return subprocess.run(args,capture_output=True,timeout=timeout,creationflags=0x08000000 if os.name=="nt" else 0)
 UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36'
 IOS='Mozilla/5.0 (iPhone; CPU iPhone OS 16_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.5 Mobile/15E148 Safari/604.1'
 sites=('xiaohongshu.com','xhslink.com','douyin.com','iesdouyin.com','b23.tv','bilibili.com','bili2233.cn')
@@ -210,11 +210,54 @@ def media(meta,work,shots):
   ensure(get('video',video),'抖音未提供可读的视频文件，请尝试本地导入。')
   audio=video
  return audio,video
+def publish_file(tmp, final):
+ # rename() on POSIX silently replaces an existing file.
+ if os.name=='nt':
+  os.rename(tmp,final)
+ else:
+  try:os.link(tmp,final)
+  except FileExistsError:raise
+  except OSError:
+   with final.open('xb') as dst,tmp.open('rb') as src:shutil.copyfileobj(src,dst)
+  tmp.unlink(missing_ok=True)
+
+def mac_mux(video,audio,target):
+ import av,heapq
+ with av.open(str(video)) as vf,av.open(str(audio)) as af,av.open(str(target),'w') as out:
+  video_in=vf.streams.video[0]
+  audio_in=af.streams.audio[0]
+  out_v=out.add_stream_from_template(video_in)
+  out_a=out.add_stream_from_template(audio_in)
+  def packets(source,stream,dest):
+   for packet in source.demux(stream):
+    if packet.dts is not None:yield packet.dts*packet.time_base,packet,dest
+  for _,packet,dest in heapq.merge(packets(vf,video_in,out_v),packets(af,audio_in,out_a),key=lambda x:x[0]):
+   packet.stream=dest
+   out.mux(packet)
+
+def mac_probe(video):
+ import av
+ with av.open(str(video)) as media:
+  return dict(streams=[dict(codec_type=s.type) for s in media.streams],format=dict(duration=(media.duration or 0)/av.time_base))
+
+def mac_frame(video,t,file):
+ import av
+ with av.open(str(video)) as media:
+  media.seek(int(t*av.time_base))
+  for frame in media.decode(video=0):
+   if frame.time is None or frame.time>=t:
+    frame.to_image().save(file,'JPEG',quality=92)
+    break
+
 def transcribe(audio,dur,title):
  status(17,'载入本地 Whisper 语音模型')
  from faster_whisper import WhisperModel
  path=os.environ.get('SHILU_MODEL_DIR')
- if not path:
+ if not path and sys.platform=='darwin':
+  from faster_whisper.utils import download_model
+  status(16,'准备 Whisper small 模型，首次使用需联网下载')
+  path=download_model('small',cache_dir=str(Path.home()/'Library/Application Support/Shilu/models'))
+ elif not path:
   local=Path(os.environ['LOCALAPPDATA'],'ShiLuNotes/models/small')
   cached=Path(os.environ['APPDATA'],'BiliNote/models/whisper/models--Systran--faster-whisper-small/snapshots')
   path=local if (local/'model.bin').is_file() else next((f.parent for f in cached.glob('*/model.bin')),None)
@@ -277,8 +320,10 @@ def screenshots(video,work,points,dur):
   if any(abs(t-old)<min(5,dur/9) for old in times):continue
   file=work/('shot%d.jpg'%i)
   try:
-   res=run(['ffmpeg','-loglevel','error','-ss',str(t),'-i',str(video),'-frames:v','1','-q:v','2','-y',str(file)],25)
-   if res.returncode or not file.exists():continue
+   if sys.platform=='darwin':mac_frame(video,t,file)
+   else:
+    res=run(['ffmpeg','-loglevel','error','-ss',str(t),'-i',str(video),'-frames:v','1','-q:v','2','-y',str(file)],25)
+    if res.returncode or not file.exists():continue
    with Image.open(file) as im:
     gray=im.convert('L')
     if ImageStat.Stat(gray).stddev[0]<12:continue
@@ -353,7 +398,7 @@ def write(vault,meta,obj,shots,dur,job,origin,model):
  tmp=dest/('.shilu-'+os.urandom(8).hex()+'.tmp')
  try:
   with tmp.open('xb') as f:f.write(data)
-  os.rename(tmp,out)
+  publish_file(tmp,out)
  finally:tmp.unlink(missing_ok=True)
  ensure(out.read_bytes()==data,'保存后校验失败，请检查磁盘空间。')
  emit('done',out,len(pending))
@@ -380,12 +425,16 @@ def download(job):
   status(76,'正在合并音视频并检查完整性')
   if audio!=video:
    target=Path(w)/'combined.mp4'
-   rc=run(['ffmpeg','-nostdin','-v','error','-i',str(video),'-i',str(audio),'-map','0:v:0','-map','1:a:0','-c','copy','-movflags','+faststart',str(target)],240)
-   ensure(rc.returncode==0,'音视频合并失败。')
+   if sys.platform=='darwin':mac_mux(video,audio,target)
+   else:
+    rc=run(['ffmpeg','-nostdin','-v','error','-i',str(video),'-i',str(audio),'-map','0:v:0','-map','1:a:0','-c','copy','-movflags','+faststart',str(target)],240)
+    ensure(rc.returncode==0,'音视频合并失败。')
    video=target
-  probe=run(['ffprobe','-v','error','-show_entries','stream=codec_type:format=duration','-of','json',str(video)])
-  ensure(probe.returncode==0,'视频无法播放，未保存。')
-  info=json.loads(probe.stdout)
+  if sys.platform=='darwin':info=mac_probe(video)
+  else:
+   probe=run(['ffprobe','-v','error','-show_entries','stream=codec_type:format=duration','-of','json',str(video)])
+   ensure(probe.returncode==0,'视频无法播放，未保存。')
+   info=json.loads(probe.stdout)
   kinds={i['codec_type'] for i in info['streams']}
   ensure('video' in kinds and (audio==video or 'audio' in kinds),'缺少必要音视频轨道。')
   ensure(float(info['format']['duration'])+4>=float(m.get('sec') or 0),'只获取到部分视频，未保存。')
@@ -394,7 +443,7 @@ def download(job):
   try:
    shutil.copyfile(video,tmp)
    ensure(tmp.stat().st_size==video.stat().st_size,'无法完成写入。')
-   os.rename(tmp,final)
+   publish_file(tmp,final)
   finally:tmp.unlink(missing_ok=True)
  emit('downloaded',final,'下载完成')
 def main(job):
