@@ -1,0 +1,5 @@
+-r base.txt
+av==16.1.0
+ctranslate2==4.8.1
+onnxruntime==1.22.0
+numpy>=1.26,<2.4

@@ -48,3 +48,5 @@ Platforms/
 *.mp3
 attachments/
 实测/
+/build/
+*.dmg

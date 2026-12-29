@@ -1,0 +1,26 @@
+name: macOS universal
+on:
+  workflow_dispatch:
+  push:
+    branches: [macos-native]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare universal runtime installer
+        run: |
+          python3 macos/prepare.py
+          R=build/Shilu.app/Contents/Resources
+          cp requirements.txt "$R/base.txt"
+          cp macos/requirements.txt macos/runtime.sh src/engine.py "$R/"
+          codesign --force --sign - build/Shilu.app/Contents/MacOS/uv
+      - name: Test isolated runtime and Python engine
+        run: |
+          bash build/Shilu.app/Contents/Resources/runtime.sh
+          "$HOME/Library/Application Support/Shilu/runtime/bin/python" -m unittest discover -s tests -v
