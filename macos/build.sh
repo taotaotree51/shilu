@@ -6,7 +6,7 @@ res="$app/Contents/Resources"
 cp macos/Info.plist "$app/Contents/"
 plutil -lint "$app/Contents/Info.plist"
 for arch in arm64 x86_64; do
-  xcrun swiftc -swift-version 5 -parse-as-library -O -target "$arch-apple-macos14.0" -sdk "$(xcrun --sdk macosx --show-sdk-path)" macos/*.swift -o "build/Shilu-$arch"
+  xcrun swiftc -swift-version 5 -parse-as-library -O -whole-module-optimization -target "$arch-apple-macos14.0" -sdk "$(xcrun --sdk macosx --show-sdk-path)" macos/*.swift -o "build/Shilu-$arch"
 done
 lipo -create build/Shilu-arm64 build/Shilu-x86_64 -output "$bin/Shilu"
 for file in "$bin/Shilu" "$bin/uv"; do

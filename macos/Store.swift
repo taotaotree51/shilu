@@ -74,13 +74,23 @@ struct Row: Identifiable {
 
 @MainActor final class Store: ObservableObject {
     @Published var pane:Pane? = .start
-    @Published var input = "", creatorInput = "", keyInput = ""
-    @Published var category = "自动分类", style = "详解", shots = true
+    @Published var input = ""
+    @Published var creatorInput = ""
+    @Published var keyInput = ""
+    @Published var category = "自动分类"
+    @Published var style = "详解"
+    @Published var shots = true
     @Published var vault = UserDefaults.standard.string(forKey:"vault") ?? ""
     @Published var folder = UserDefaults.standard.string(forKey:"folder") ?? ""
-    @Published var hasKey = false, installed = false, active = false, configuring = false
-    @Published var message = "", notice = "", author = ""
-    @Published var tasks:[Row] = [], posts:[Post] = []
+    @Published var hasKey = false
+    @Published var installed = false
+    @Published var active = false
+    @Published var configuring = false
+    @Published var message = ""
+    @Published var notice = ""
+    @Published var author = ""
+    @Published var tasks:[Row] = []
+    @Published var posts:[Post] = []
     @Published var selection = Set<String>()
     @Published var profile:URL?
     private var process:Process?
